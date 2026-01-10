@@ -28,6 +28,10 @@ class Orbit_Camera_Controller:
         self.default_azimuth = initial_azimuth
         self.default_elevation = initial_elevation
 
+        # Rendering Parameters
+        # self.renderer.camera_near_plane = target_radius * 0.01
+        # self.renderer.camera_far_plane = target_radius * 10.0
+
         # Mouse Dragging State
         self._dragging = False
         self._last_x = 0
@@ -97,6 +101,5 @@ class Orbit_Camera_Controller:
         front = (front[0]/front_len, front[1]/front_len, front[2]/front_len)
 
         # ---------- FINAL RENDER UPDATE -----------
-
         self.renderer.camera_pos = new_pos
         self.renderer.camera_front = front
